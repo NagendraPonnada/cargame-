@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FFD700" />
+  <link rel="manifest" href="manifest.json" />
+  <title>Car Dodge Game</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #111;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+    }
+    canvas { display: block; touch-action: none; }
+    #controls {
+      display: flex;
+      gap: 40px;
+      margin-top: 12px;
+    }
+    .btn {
+      background: #222;
+      border: 2px solid #555;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 30px;
+      width: 90px;
+      height: 64px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn:active { background: #444; border-color: #FFD700; }
+    #startBtn {
+      background: #20C050;
+      border: none;
+      border-radius: 14px;
+      color: #fff;
+      font-size: 20px;
+      font-weight: bold;
+      width: 140px;
+      height: 64px;
+      cursor: pointer;
+    }
+    #startBtn:active { background: #18a040; }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="controls">
+    <button class="btn" id="btnLeft">&#8592;</button>
+    <button id="startBtn" onclick="startOrRestart()">START</button>
+    <button class="btn" id="btnRight">&#8594;</button>
+  </div>
+  <script src="game.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+</body>
+</html>
